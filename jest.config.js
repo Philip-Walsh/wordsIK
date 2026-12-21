@@ -20,6 +20,9 @@ export default {
         },
     },
     moduleNameMapper: {
+        // Sources import with .js extensions for ESM output; map them back to
+        // the .ts files when Jest runs under ts-jest.
+        '^(\\.{1,2}/.*)\\.js$': '$1',
         '^../utils/Logger$': '<rootDir>/src/__mocks__/Logger.ts',
         '^./utils/Logger$': '<rootDir>/src/__mocks__/Logger.ts',
         '^src/utils/Logger$': '<rootDir>/src/__mocks__/Logger.ts',
