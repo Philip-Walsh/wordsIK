@@ -117,7 +117,9 @@ jobs:
           sudo mv vale /usr/local/bin/
 
       - name: Sync Vale styles
-        run: vale sync
+        run: |
+          vale sync
+          git checkout -- .vale/styles/config
 
       - name: Run Vale
         run: vale docs/ *.md CONTRIBUTING.md
