@@ -71,17 +71,17 @@
       "eslint --fix",
       "./scripts/build-ignore-args.sh"
     ],
-    "*.json": [
+    "data/**/*.json": [
       "./scripts/build-ignore-args.sh",
-      "node dist/cli.js validate --content --log-file logs/lint-staged.log"
+      "node dist/cli.js validate --content --log-file logs/lint-staged.log --files"
     ],
     "*.md": [
       "npx cspell"
     ]
   },
   "engines": {
-    "node": ">=18.0.0",
-    "npm": ">=8.0.0"
+    "node": ">=22.12.0",
+    "npm": ">=10.0.0"
   },
   "repository": {
     "type": "git",
@@ -162,7 +162,23 @@
       "glob",
       "gato",
       "rojo",
-      "azul"
+      "azul",
+      "Anki",
+      "BLEU",
+      "cjson",
+      "Flesch",
+      "Kahoot",
+      "Kincaid",
+      "Lexile",
+      "Moodle",
+      "Padlet",
+      "Quizlet",
+      "alif"
+    ],
+    "ignoreRegExpList": [
+      "/[\\u0600-\\u06FF][^\\s]*/g",
+      "/[^\\s\"]*[\\u0250-\\u02FF\\u00F0\\u03B8\\u0294][^\\s\"]*/g",
+      "/\"translation\":\\s*\"[^\"]*\"/g"
     ],
     "ignorePaths": [
       "node_modules/**",

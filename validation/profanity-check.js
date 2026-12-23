@@ -1,6 +1,5 @@
-const fs = require('fs');
-const path = require('path');
-const Filter = require('bad-words');
+import fs from 'fs';
+import Filter from 'bad-words';
 const filter = new Filter();
 
 // Add custom words to the filter if needed

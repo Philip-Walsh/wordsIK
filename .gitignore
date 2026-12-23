@@ -1,6 +1,5 @@
 # Dependencies
 node_modules/
-package-lock.json
 yarn.lock
 
 # IDE
@@ -153,3 +152,6 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.temp 
+# Vale packages downloaded by `vale sync`; the project vocabulary stays tracked
+.vale/styles/*
+!.vale/styles/config/
