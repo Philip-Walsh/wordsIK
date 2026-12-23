@@ -36,6 +36,7 @@
     ],
     "ignorePaths": [
         "node_modules/**",
+        ".vale/styles/**",
         ".git/**",
         "*.log",
         "dist/**",
