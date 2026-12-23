@@ -119,7 +119,7 @@ jobs:
       - name: Sync Vale styles
         run: |
           vale sync
-          git checkout -- .vale/styles/config
+          git checkout -- .vale/styles/config README.md
 
       - name: Run Vale
         run: vale docs/ *.md CONTRIBUTING.md
