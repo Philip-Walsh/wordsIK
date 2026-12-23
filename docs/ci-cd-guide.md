@@ -118,7 +118,7 @@ The diagram above shows the complete flow of our CI/CD pipeline, from code submi
 - **Vale**: Documentation style guide compliance
 - **Write-good**: Writing quality checks
 
-**Configuration**: `.cspell.cjson`
+**Configuration**: `.cspell.jsonc`
 
 ```yaml
 - name: Spell Check

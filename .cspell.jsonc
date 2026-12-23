@@ -23,16 +23,7 @@
         "azul"
     ],
     "dictionaries": [
-        "en",
-        "educational-words"
-    ],
-    "dictionaryDefinitions": [
-        {
-            "name": "educational-words",
-            "path": "./educational-words.txt",
-            "description": "Educational vocabulary and phonetic terms",
-            "addWords": true
-        }
+        "en"
     ],
     "ignorePaths": [
         "node_modules/**",
