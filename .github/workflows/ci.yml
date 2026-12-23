@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [main, develop]
 
+permissions:
+  contents: read
+  pull-requests: write
+
 env:
   NODE_VERSION: "22"
 
@@ -112,13 +116,8 @@ jobs:
           tar -xzf vale_2.28.0_Linux_64-bit.tar.gz
           sudo mv vale /usr/local/bin/
 
-      - name: Create Vale config
-        run: |
-          cat > .vale.ini << EOF
-          StylesPath = .vale/styles
-          [*.md]
-          BasedOnStyles = Microsoft, write-good, proselint
-          EOF
+      - name: Sync Vale styles
+        run: vale sync
 
       - name: Run Vale
         run: vale docs/ *.md CONTRIBUTING.md
