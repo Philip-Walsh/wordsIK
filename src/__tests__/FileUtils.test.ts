@@ -143,7 +143,10 @@ describe('FileUtils', () => {
             mockFs.existsSync.mockReturnValue(true);
             (mockFs.readdirSync as jest.Mock).mockReturnValue(files);
             const result = FileUtils.getJsonFilesInDirectory('test-dir');
-            expect(result).toEqual(['file1.json', 'file3.json']);
+            expect(result).toEqual([
+                path.join('test-dir', 'file1.json'),
+                path.join('test-dir', 'file3.json'),
+            ]);
             expect(mockFs.readdirSync).toHaveBeenCalledWith('test-dir');
         });
 

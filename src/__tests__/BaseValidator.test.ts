@@ -1,8 +1,10 @@
 import { mockLogger, resetMockLogger } from './__mocks__/mockLogger';
 
 // Mock the Logger module before importing BaseValidator
-jest.mock('../utils/Logger', () => ({
-    Logger: jest.fn().mockImplementation(() => mockLogger),
+jest.mock('../utils/Logger.js', () => ({
+    Logger: function MockLogger() {
+        return mockLogger;
+    },
     LogLevel: {
         ERROR: 0,
         WARN: 1,
@@ -13,6 +15,7 @@ jest.mock('../utils/Logger', () => ({
 }));
 
 import { BaseValidator } from '../validators/BaseValidator';
+import type { ValidationSummary } from '../types/index';
 import { LogData } from '../types';
 
 // Create a concrete implementation of BaseValidator for testing
@@ -41,7 +44,7 @@ class TestValidator extends BaseValidator {
         this.progress(message, context);
     }
 
-    protected generateSummary(): { totalFiles: number; totalWords: number; errors: number; warnings: number; languages: string[] } {
+    protected generateSummary(): ValidationSummary {
         return {
             totalFiles: this.errors.length + this.warnings.length,
             totalWords: 0,

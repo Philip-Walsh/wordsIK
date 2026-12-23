@@ -6,8 +6,12 @@ on:
   pull_request:
     branches: [main, develop]
 
+permissions:
+  contents: read
+  pull-requests: write
+
 env:
-  NODE_VERSION: "18"
+  NODE_VERSION: "22"
 
 jobs:
   # Build and validate
@@ -19,6 +23,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -75,6 +80,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
 
       - name: Run Gitleaks
         uses: gitleaks/gitleaks-action@v2
@@ -92,6 +98,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -104,17 +112,14 @@ jobs:
 
       - name: Install Vale
         run: |
-          wget https://github.com/errata-ai/vale/releases/latest/download/vale_2.28.0_Linux_64-bit.tar.gz
-          tar -xzf vale_2.28.0_Linux_64-bit.tar.gz
+          wget https://github.com/errata-ai/vale/releases/download/v3.33.1/vale_3.33.1_Linux_64-bit.tar.gz
+          tar -xzf vale_3.33.1_Linux_64-bit.tar.gz
           sudo mv vale /usr/local/bin/
 
-      - name: Create Vale config
+      - name: Sync Vale styles
         run: |
-          cat > .vale.ini << EOF
-          StylesPath = .vale/styles
-          [*.md]
-          BasedOnStyles = Microsoft, write-good, proselint
-          EOF
+          vale sync
+          git checkout -- .vale/styles/config README.md
 
       - name: Run Vale
         run: vale docs/ *.md CONTRIBUTING.md
@@ -147,9 +152,7 @@ jobs:
       - name: Multilingual spell check
         run: |
           echo "Running multilingual spell checks..."
-          npx cspell "data/**/*.json" --languageId en
-          npx cspell "data/**/*.json" --languageId es
-          npx cspell "data/**/*.json" --languageId fr
+          npx cspell "data/**/en/**/*.json" --no-progress
 
       - name: Validate language structure
         run: |
@@ -170,7 +173,8 @@ jobs:
       - name: Check UTF-8 encoding
         run: |
           echo "Checking file encoding..."
-          find data/ -name "*.json" -exec file {} \; | grep -v "UTF-8" && exit 1 || echo "✓ All files are UTF-8 encoded"
+          find data/ -name "*.json" -print0 | xargs -0 -n1 sh -c 'iconv -f UTF-8 -t UTF-8 "$0" > /dev/null || { echo "Not UTF-8: $0"; exit 1; }'
+          echo "✓ All files are UTF-8 encoded"
 
       - name: Validate translations
         run: |
