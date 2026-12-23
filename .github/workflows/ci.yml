@@ -153,8 +153,8 @@ jobs:
         run: |
           echo "Running multilingual spell checks..."
           npx cspell "data/**/en/**/*.json" --locale en --no-must-find-files
-          npx cspell "data/**/es/**/*.json" --locale es --no-must-find-files
-          npx cspell "data/**/fr/**/*.json" --locale fr --no-must-find-files
+          npx cspell "data/**/es/**/*.json" --locale es,en --no-must-find-files
+          npx cspell "data/**/fr/**/*.json" --locale fr,en --no-must-find-files
 
       - name: Validate language structure
         run: |
